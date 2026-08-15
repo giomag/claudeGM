@@ -1,0 +1,10 @@
+# Obsidian — stato UI (cambia ogni secondo)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# File di sistema
+.DS_Store
+.trash/
+
+# Node modules
+node_modules/
