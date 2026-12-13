@@ -1,0 +1,82 @@
+---
+type: project
+tags:
+  - project/contenitore-3d
+---
+
+# Contenitore schede (stampa 3D)
+
+> Rinominata il 13/12/2026 (era "Enclosure PCB"): da qui il progetto prosegue in italiano.
+
+## Cos'è
+Progetto di design e stampa 3D di un contenitore per alloggiare più schede elettroniche (una scheda relè, un Raspberry Pi Pico W e una scheda di alimentazione) in un unico box. Progettazione parametrica in **FreeCAD 26.3**, stampa in resina su **Elegoo Saturn 4 16K**, slicing con **Satellite**.
+
+Il progetto è nato in una chat di Claude (progetto "Chat") e il 12/12/2026 è stato ripreso qui in Claude Code. Le schede sono hardware del progetto Oikos, ma il lavoro di design è personale e vive in questo vault.
+
+## Dove sono i file
+Tutto sta fuori dal vault, su `G:\My Drive\gio\3dprint\oikos`:
+
+- `macro\` — le due macro FreeCAD e il README
+  - `PCB_Board_Type.FCMacro`: crea il file di un tipo di scheda (base sottile da 0,1 mm + distanziali per quel modello di PCB)
+  - `PCB_Enclosure_Layout.FCMacro`: affianca più tipi su un pavimento comune con pareti, li fonde in un solido unico (`EnclosureBases`) e costruisce il coperchio (versione 12/12, con coda di rondine)
+  - `PCB_Enclosure_Layout v2 261213.FCMacro`: la versione con scatto, fascette e coperchio da 2 mm (vedi "Macro v2")
+- `parts\` — distanziali master (`pcb_standoff_round.FCStd`, `pcb_foot_flat.FCStd`), i tre `Type_*.FCStd` e il layout `Enclosure_Layout (1).FCStd`
+- `CLAUDE v2 261213.md` — il passaggio di consegne tecnico completo (parametri, preset delle schede, note di stampa). **È il riferimento**: qui non lo ripeto. (`CLAUDE.md` è la versione v1 del 12/12; `macro\README v2 261213.md` la documentazione utente corrente.)
+
+Lingua: macro, README e `CLAUDE.md` sono **in italiano** (tradotti il 12/12/2026; il codice è identico, cambiano solo commenti, testi delle finestre e descrizioni delle proprietà). Gli originali in inglese restano in `Downloads\` (`PCB_Board_Type.FCMacro`, `PCB_Enclosure_Layout.FCMacro`, `README.md`, `CLAUDE.md`). I file `.FCStd` già esistenti conservano le descrizioni in inglese; quelli creati d'ora in poi dalle macro le avranno in italiano.
+
+Regola: distanziali, tipi e layout devono stare nella **stessa cartella** (i collegamenti sono relativi). I distanziali master non vanno mai modificati.
+
+## Come è fatto (versione 12/12, in revisione: vedi sotto)
+- Due tipi di scheda: **round** (scheda con fori, 4 distanziali a scatto) e **flat** (senza fori, 4 piedini che agganciano il bordo).
+- Pavimento unico da 2 mm, due pareti lunghe, coperchio traslucido da 3 mm che scende dall'alto tra le pareti, guidato da incastri a coda di rondine verticali.
+- Fori passacavo sulle testate, aperti verso il basso.
+- Esempio costruito: circa 143,6 x 46,5 x 37 mm esterni.
+- Stampa inclinata di 15–30°, supporti sotto il pavimento, nessuno su dita a scatto, collari e ganci. Coperchio in resina traslucida.
+
+## Stato (12/12/2026)
+Le macro funzionano in FreeCAD 26.3 anche da riga di comando: ricostruiscono i tre tipi e il layout (un solido valido, dimensioni come da esempio). I tre `Type_*.FCStd` in `parts\` sono stati **ricostruiti dai preset di default** perché gli originali della chat non sono arrivati; il layout esistente li trova e si ricalcola senza errori. Eventuali valori ritoccati nella chat (`tolerance`, `BossDia`, `DrainDepth`) potrebbero essere andati persi.
+
+## Revisione del 13/12/2026 — decisioni di Giovanni
+Tre cambi rispetto alla versione del 12/12. Sono decisioni di indirizzo: la geometria dettagliata è ancora da concordare prima di toccare le macro.
+
+1. **Via la coda di rondine, al suo posto incastri a scatto a sbalzo.** Il coperchio **poggia sopra le pareti** (con la tolleranza giusta) e ha **linguette che scendono** lungo le pareti; sul bordo lungo della base ci sono rilievi che entrano in sedi ricavate nelle linguette. Spessore del coperchio **2 mm** (era 3). Le linguette devono avere uno spessore adeguato per non spezzarsi. Materiale: resina traslucida tipo ABS (compromesso tra flessibilità e tenacia). *Perché:* la coda di rondine non convince (chiavi da 0,8–1,4 mm, gioco al limite di ciò che la stampa a resina garantisce). Lo scatto fa anche da **fermo del coperchio**, quindi chiude il vecchio punto aperto n. 1 e rende superflua la prova di stampa della coda di rondine.
+2. **Fascetta al passacavo, su entrambe le testate** (hanno entrambe il foro). Il cavo passa sul pavimento; ai suoi lati due **linguette con asola** parallela al cavo, per una fascetta piccola da **3 mm**: la fascetta passa nelle due asole sopra il cavo e, serrata, lo blocca e scarica lo sforzo dai connettori. Conseguenza: più spazio tra testata e PCB più vicini (cresce `EndMargin`).
+3. **Fissaggio del contenitore a un cavo.** Il cavo (diametro **8–10 mm**) corre dietro il lato lungo. Due fascette da **4–5 mm** lo legano al contenitore: **due coppie di asole**, sul lato opposto alle schede, cioè **all'esterno, sotto il pavimento**.
+
+## Geometria concordata (13/12/2026)
+Misure di partenza da tarare con la stampa di prova; i valori diventano parametri del VarSet `Layout`.
+
+- **Quote esterne:** circa 160 x 46,5 x 37 mm. Larghezza e altezza restano quelle di prima: le pareti si abbassano di 2 mm (33 mm sopra il pavimento) e il coperchio da 2 mm poggia sul loro bordo, con 0,2–0,3 mm di gioco. La lunghezza cresce per via delle fascette ai passacavi.
+- **Coperchio:** spessore 2 mm, testate tra le pareti con i passacavi come ora, piano superiore largo quanto l'esterno.
+- **Linguette di scatto:** sul lato **interno** delle pareti, 2 per lato (a un quarto e tre quarti della lunghezza), spessore 2 mm, larghezza 8 mm, lunghezza libera 12–14 mm. Rilievo di 0,6 mm sulla parete (rampa di ingresso circa 30°, fianco di ritenuta circa 45°), sede = finestra passante nella linguetta. Deformazione stimata circa 1,2%. Le linguette rientrano di circa 2,3 mm (più 0,6 di flessione) nella fascia alta dell'interno, da circa 19 mm di altezza in su: verificare con l'altezza dei componenti della scheda relè.
+- **Sgancio (deciso):** un'asola passante nella parete, subito sotto ogni rilievo, per infilare dall'esterno un cacciavite piatto; la punta spinge la linguetta verso l'interno e la sgancia dal rilievo. Il foro nel piano del coperchio non va bene: il cacciavite finirebbe sul bordo della parete, non dietro la linguetta.
+- **Fascetta al passacavo (3 mm), su entrambe le testate:** due linguette verticali dal pavimento ai lati del cavo (distanza interna 8,4 mm, spesse 2 mm, lunghe circa 7,4 mm lungo il cavo, alte circa 11 mm), con asola 3,6 x 1,5 mm a 7,5–9 mm dal pavimento, parallela al cavo. **Rivisto dopo la prova (13/12):** l'asola va a metà del diametro del cavo (4 mm dal pavimento), così la fascetta scavalca il cavo e serrandola lo blocca; linguette alte 6,45 mm. Nuovo parametro `CableStrapSlotZ`. `EndMargin` circa 11–12 mm per lato.
+- **Fissaggio al cavo (fascette 4–5 mm):** due coppie di linguette sotto il pavimento, cavo di 8–10 mm lungo X e **centrato** (Y = 0), a un quarto e tre quarti della lunghezza. Distanza interna 10,5 mm, spesse 2 mm, lunghe circa 8 mm, alte circa 13 mm, asole 5,6 x 1,8 mm sotto il cavo. Controllare i fori di scarico dei distanziali.
+- **Parametri:** i `Dovetail*` escono.
+
+## Macro v2 (13/12/2026)
+Scritta come **nuovo file** `macro\PCB_Enclosure_Layout v2 261213.FCMacro`; la v1 (`PCB_Enclosure_Layout.FCMacro`) è rimasta com'è. I `Dovetail*` non ci sono più; nel VarSet `Layout` ci sono i gruppi nuovi "5 Scatto del coperchio" e "6 Fascette".
+
+Collaudo da riga di comando in una cartella temporanea (FreeCAD 26.3, file tipo Relay + Pico W + Power): nessun oggetto non valido; `EnclosureBases` e `Cover` sono un solido valido ciascuno; **160,0 x 46,5 mm**, coperchio alto fino a 37,0 mm sul pavimento (le linguette sul retro scendono fino a -13,3 mm); nessuna interferenza tra coperchio e base (volume in comune 0). Controllati con punti di prova: rilievi sulle pareti, finestre e punte delle linguette, asole di sgancio, asole delle fascette, testate e passacavi. Provati anche con una sola scheda e con due.
+
+Scelte fatte in costruzione, da conoscere:
+- Il coperchio è un cappello: piano superiore sulle pareti, testate che chiudono le estremità a 0,2 mm dal pavimento. Le pareti sono più corte di 2 x (2 + 0,2) mm per far posto alle testate; gli angoli arrotondati sono concentrici a quelli del coperchio.
+- Il piano superiore **poggia** sul bordo delle pareti a contatto (gioco 0); il gioco di 0,2 mm sta su testate, linguette e finestre.
+- Linguette di scatto: 2 mm x 10 mm x 16 mm, rilievo 0,5 mm (rampa di ingresso 1,2 mm, tratto piano 0,6, fianco di ritenuta 0,5 a 45 gradi), finestra con 0,3 mm di gioco. Con rilievo a 10,2 mm dal bordo la deformazione stimata è circa 1,2%. *Perché 16 e non 14 mm:* con il rilievo vicino alla punta la leva è più lunga e lo sforzo nel materiale scende.
+- Asola di sgancio nella parete: 6 x 2 mm, centrata a 14,4 mm dal bordo, davanti alla punta della linguetta.
+- Linguette passacavo: `EndMargin` esce a 11,2 mm (testata 2 + gioco 0,2 + linguette 7 + 2 liberi fino alla scheda).
+- Linguette sul retro a ±42 mm (un quarto della lunghezza più 2 mm): a ±40 la linguetta di destra tagliava un foro di scarico del Pico W. La macro ora avvisa se una linguetta interseca uno scarico.
+
+### Prima esecuzione in GUI (13/12/2026)
+Giovanni ha eseguito la macro in FreeCAD e ha trovato un errore: `'Gui.ViewProviderLink' object has no attribute 'ShapeColor'`. Il ramo GUI (colore delle schede fantasma, che sono `App::Link`) non era coperto dai collaudi da riga di comando. Corretto con `OverrideMaterial` + `ShapeAppearance`, poi riprovato con `freecad.exe` in cartella temporanea: nessun errore. Il difetto è presente anche nella v1 (mai eseguita in GUI dopo l'import dalla chat). *Lezione:* provare le macro anche con la GUI vera, non solo con `freecadcmd`. Il file incompleto `parts\Contenitore-garage.FCStd` (1,7 KB) viene dal tentativo fallito.
+
+Seconda prova (stesso giorno): (1) l'ordine delle schede era alfabetico, non quello scelto, perché il selettore file di Qt non conserva l'ordine di selezione; ora c'è una finestra per ordinarle. (2) Le schede fantasma verdi comparivano spostate (angolo nel centro della base): i link a `PCB_Preview` ignoravano il suo `Placement`; corretto con `LinkTransform`. Giovanni sospettava la base del Power: misurata, è giusta (pareti dei piedini 0,5 mm **fuori** dal bordo del PCB, mensola sotto la scheda, gancio che la copre di 0,45 mm). Il layout `Contenitore_Garage.FCStd` generato prima delle correzioni ha l'ordine sbagliato: va rigenerato.
+
+Terza revisione (13/12, su indicazione di Giovanni): (1) anche le **staffe sotto il pavimento** hanno l'asola a metà del diametro del cavo (`BackStrapSlotZ` = `BackCableDia` / 2 = 5 mm sotto il fondo), linguette alte 7,1 mm invece di 13,3 mm; (2) **pareti a 30 mm dal fondo** (`WallHeight` 28 mm sopra il pavimento, era 33): con il coperchio da 2 mm il contenitore è alto 32 mm, non più 37. La punta delle linguette di scatto scende da 19 a 14 mm dal fondo: controllare i componenti alti della scheda relè vicino ai bordi (le linguette stanno a x = ±40 mm, cioè sopra la scheda relè). Le quote 160 x 46,5 e le misure di scatto non cambiano; le quote di altezza nel testo sopra ("37 mm", "33 mm") sono quelle di prima.
+
+## Aperto
+- Guardare la v2 nella GUI di FreeCAD (ora gira senza errori; manca la verifica a occhio).
+- Documenti aggiornati il 13/12/2026 come nuovi file: `oikos\CLAUDE v2 261213.md` e `oikos\macro\README v2 261213.md`. `CLAUDE.md` e `README.md` originali (v1) restano come storia. Da rileggere dopo la verifica nella GUI.
+- Stampa di prova dell'incastro a scatto: prima di fidarsi, verificare lo scatto con più valori di gioco, prima della post-polimerizzazione. Calibrare anche `tolerance`.
+- Controllare se nella chat erano stati ritoccati valori nei file tipo (vedi sopra).

@@ -11,7 +11,7 @@ tags:
 
 ## Prossimamente
 - **[[Eredità]] — sospesa in attesa del consulente Fineco.** In attesa di conferma su fattibilità e procedura di cambio beneficiario delle polizze vita di mamma (per destinarne la maggior parte a Giulio). Riprendere da lì: modello già pronto (`eredita v5b4 260817.xlsx`) per simulare la ripartizione una volta note le opzioni reali.
-- **[[Enclosure PCB (stampa 3D)]] — due punti aperti.** (1) Fermo del coperchio: scegliere tra scatto, gobba a pressione o vite, poi progettarlo. (2) Prova di stampa della coda di rondine con più valori di `DovetailClearance`, poi tarare dal risultato. In più: controllare se nella chat erano stati ritoccati valori nei file tipo, perché quelli in `parts\` sono ricostruiti dai preset.
+- **[[Contenitore schede (stampa 3D)]] — macro v2 fatta e provata da Giovanni in FreeCAD (13/12/2026).** Coperchio a scatto da 2 mm, fascette ai passacavi e sul retro con asola a metà del diametro del cavo, pareti a 30 mm dal fondo (altezza totale 32 mm). Documenti `CLAUDE v2 261213.md` e `README v2 261213.md` aggiornati. Restano: (1) rigenerare il layout in `parts\` (`Contenitore_Garage.FCStd` è precedente alle correzioni) e guardarlo a occhio; (2) verificare l'ingombro delle linguette di scatto sulla scheda relè (punta a 14 mm dal fondo, x = ±40 mm); (3) stampa di prova dell'incastro con tre valori di gioco e prova delle fascette vere; (4) controllare se nella chat erano stati ritoccati valori nei file tipo (`tolerance`, `BossDia`, `DrainDepth`), perché quelli in `parts\` sono ricostruiti dai preset.
 
 ## Backlog
 
