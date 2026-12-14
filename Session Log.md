@@ -8,6 +8,28 @@ tags:
 
 > Log delle sessioni di lavoro con AI. Le entry piu' recenti stanno in cima.
 
+## 2026-12-14 — Contenitore: distanziali e piedini
+
+**Fatto:**
+- Giovanni ha segnalato che il collare dei distanziali rotondi era troppo alto e che le dita a scatto si rompevano. Misurato sul file tipo: le dita partivano dalla cima del collare (3,0 mm) e lavoravano su 1,2 mm fino al gancio (deformazione stimata circa 23%).
+- Rifatto il distanziale rotondo nella nuova macro **`PCB_Board_Type v2 261214.FCMacro`**: collare tolto, sede del PCB sul bordo del rialzo (`Boss`) alla stessa quota, incavo attorno alle dita, dita libere da `FingerRootZ` 0,6 mm (lunghezza libera 3,6 mm, sforzo stimato circa 2,6%). Il master non viene toccato: la macro interviene sulla copia nel file tipo.
+- Poi Giovanni ha segnalato che il piedino piatto (scheda Power) era debole e non tratteneva il PCB. Nuova macro **`PCB_Board_Type v3 261214.FCMacro`**: larghezza 6 mm, gancio `HookOverhang` 0,7 mm indipendente dallo spessore (la macro toglie il vincolo Equal dallo schizzo della copia), gioco `EdgeGap` 0,1 mm. Stima: forza di inserimento da circa 0,56 N a circa 2,0 N, rottura alla radice da circa 1,0 N a circa 3,1 N, sforzo da 1,7% a 2,0%. Un rinforzo conico alla radice è stato scartato (la mensola rigida sposta lo sforzo sopra).
+- Generati in `oikos\parts\` i file `Type_Relay/PicoW/Power v2 261214.FCStd` e poi `v3 261214.FCStd`; i file del 12/12 e i v2 restano come storia, i `.FCBak` creati da me sono stati tolti.
+- Collaudo da riga di comando e con `freecad.exe` (GUI), in cartella temporanea: file tipo validi, un solido ciascuno; layout coi tipi v3 valido (160,2 x 46,5 x 32 mm), nessuna interferenza, nessun avviso sui fori di scarico; caso `Boss` disattivato valido; immagini di confronto prima/dopo.
+- Aggiornati `CLAUDE v2 261213.md` (sezioni "Distanziale rotondo v2" e "Piedino piatto v3"), `README v2 261213.md`, la nota del progetto, Open Loops e la memoria.
+
+**Decisioni prese:**
+- "Rinforzo originale" interpretato come il rialzo (`Boss`): da confermare con Giovanni.
+- Piedino: la larghezza è la leva giusta (stesso sforzo nel materiale, forza e rottura x3); il gusset è scartato.
+- Nuova versione di macro e file tipo a ogni correzione (v2, poi v3), senza sovrascrivere; per il layout si usano i file v3.
+
+**Prossima sessione:**
+- Rigenerare il layout con i file tipo v3 (`Contenitore_Garage.FCStd` e `Contenitore_Layout.FCStd` in `parts\` sono precedenti) e guardarlo a occhio.
+- Stampa di prova: un distanziale rotondo (dita v2), un piedino piatto (v3), l'incastro a scatto del coperchio con tre valori di gioco, le fascette vere. Se si rompono ancora: gancio del distanziale a 0,3 mm (richiede una copia del master), `FingerRootZ` più basso, più dita; per il piedino più gioco/sporgenza o spessore 0,6.
+- Verificare l'ingombro delle linguette di scatto (punta a 14 mm dal fondo) sui componenti alti della scheda relè.
+- Controllare se nella chat erano stati ritoccati valori nei file tipo (`tolerance`, `BossDia`, `DrainDepth`).
+- Lo stesso difetto `ShapeColor` e le anteprime spostate sono ancora nella macro di layout v1 e nella `PCB_Board_Type.FCMacro` del 12/12: non toccate.
+
 ## 2026-12-13 — Contenitore: macro v2 a scatto
 
 **Fatto:**
