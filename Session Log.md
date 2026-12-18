@@ -8,7 +8,25 @@ tags:
 
 > Log delle sessioni di lavoro con AI. Le entry piu' recenti stanno in cima.
 
-## 2026-12-14 — Contenitore: distanziali e piedini
+## 2026-12-18 — Contenitore: provini perni
+
+**Fatto:**
+- Esito stampa di prova (Giovanni): Power (piedino piatto v3) molto bene; Pico abbastanza (i dentini tengono il PCB sul collare); Relay no (dentini saldati al collare in alcuni piedi, in altri non bloccano il PCB).
+- Proposte quattro soluzioni per il distanziale con blocco; Giovanni ha scelto di approfondire la 1 (perno integrato con fessura diametrale) e la 2 (perno separato con flangia, inserito dal basso). Disegnato uno schema.
+- Scritta la macro **`PCB_Provino_Perni`** in tre versioni (v1, v2, v3, tutte 261218): genera un provino A (4 perni integrati, denti 0,25|0,35, fessure diverse) e un provino B (4 perni separati), con finto PCB, `.FCStd` e `.stl`. Output in `oikos\provini\` per Relay (foro 3,1) e Pico W (foro 2,1).
+- Dopo i dubbi di Giovanni (collare troppo rigido, dente che si spezza) ho rifatto il calcolo a trave a sezione variabile: il mio modello v1/v2 contava tutta la fessura come libera, ma il rialzo largo 5 mm rendeva le due metà blocchi rigidi (v2 come costruito: circa 5,6–8,4% di sforzo, 16 N). Giovanni aveva ragione.
+- Provini **v3**: foro laterale (cilindro con asse parallelo alla fessura, raggio = raggio rialzo − cerniera 0,7 mm) e rialzo più stretto. Stime (non FEM): Relay A 2,2–3,5%, 1,5–2,5 N per metà (dente 0,35 al limite); Pico W A 2,1–3,3%; B 0,6–1,6%.
+- Aggiornati `CLAUDE v2 261213.md`, `README v2 261213.md`, nota del progetto, Open Loops, memoria.
+
+**Decisioni prese:**
+- Soluzioni 3 e 4 (PCB tenuto dal coperchio, vite) scartate da Giovanni.
+- Il tipo macro non cambia finché non si stampano i provini v3 e si sceglie la combinazione.
+
+**Prossima sessione:**
+- Giovanni stampa i provini v3 (A con PCB, B con perni sciolti; Relay e Pico W) e riferisce: saldature, forza di inserimento, tenuta del PCB, rotture, posizione del perno.
+- Poi portare la soluzione vincente in `PCB_Board_Type` (nuova versione), rigenerare i `Type_*` e il layout.
+- Restano aperti: layout da rigenerare e guardare, ingombro linguette sul Relay, stampa dell'incastro del coperchio e delle fascette, conferma di "rinforzo originale" = `Boss`.
+
 
 **Fatto:**
 - Giovanni ha segnalato che il collare dei distanziali rotondi era troppo alto e che le dita a scatto si rompevano. Misurato sul file tipo: le dita partivano dalla cima del collare (3,0 mm) e lavoravano su 1,2 mm fino al gancio (deformazione stimata circa 23%).
