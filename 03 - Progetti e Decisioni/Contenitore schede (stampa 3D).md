@@ -103,3 +103,6 @@ Giovanni: anche il v2 non si flette (il collare e' rigido, il dente si spezzereb
 - **Decisione:** gioco più generoso, perché un PCB non bloccato è peggio di qualche decimo di mm di aria. Nuovo parametro `HookGap` (0,4 mm, aria tra PCB e dente), indipendente da `tolerance`.
 - Nuova macro **`PCB_Board_Type v4 261220`**: il distanziale rotondo diventa il perno A parametrico (fessura, foro laterale, rialzo stretto, dente su fascia); preset Relay 1,6 mm, dente Relay 0,30 / Pico W 0,35 mm, fessura 1,2 / 0,7 mm; stime Relay 2,1% e 1,2 N, Pico W 2,9% e 1,5 N (trave, non FEM). File `Type_* v4 261220.FCStd` in `oikos\parts\`.
 - Provino di verifica **`PCB_Provino_Perni v4 261220`** (solo A, PCB con spessore reale; denti 0,25/0,30/0,35 x gioco 0,30/0,40/0,50) in `oikos\provini\`. Da stampare.
+
+
+**Provino v5 (20/12/2026):** i finti PCB stampati avevano i fori troppo stretti (resina). Macro `PCB_Provino_Perni v5 261220`: fori del finto PCB allargati di `pcb_hole_extra` = 0,2 mm sul diametro (perni invariati); file `provini\Provino_Perni Relay/PicoW v5 261220`. I v4 restano come storia.

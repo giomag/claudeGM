@@ -8,6 +8,24 @@ tags:
 
 > Log delle sessioni di lavoro con AI. Le entry piu' recenti stanno in cima.
 
+## 2026-12-20 — Contenitore: tipi v4
+
+**Fatto:**
+- Esito provini v3 (Giovanni): vince il perno **A** (integrato, con fessura e foro laterale); il perno separato B è abbandonato (complica e crea un punto di apertura).
+- Causa del Relay che non bloccava: il PCB reale è **1,6 mm**, nei file tipo v2/v3 e nei provini era 1,0 mm (fessura sotto il dente 1,2 mm: il PCB non entrava). Pico W 1,0 mm giusto ma teneva poco (gioco totale 0,2 mm).
+- Nuova macro **`PCB_Board_Type v4 261220`**: il distanziale rotondo è il perno A parametrico (Body del master tolto dalla copia, resta il VarSet), nuovo parametro `HookGap` 0,4 mm, preset Relay 1,6 mm, dente Relay 0,30 / Pico W 0,35 mm, fessura 1,2 / 0,7 mm, niente foro di scarico. File `Type_* v4 261220.FCStd` in `parts\`. Collaudo da riga di comando: tipi validi, layout valido e identico nelle quote. Stime (trave, non FEM): Relay 2,1% e 1,2 N, Pico W 2,9% e 1,5 N.
+- Provino di verifica **`PCB_Provino_Perni v4 261220`** (solo A: denti 0,25/0,30/0,35 x HookGap 0,30/0,40/0,50, PCB con spessore reale), poi **v5**: i finti PCB stampati avevano i fori troppo stretti (resina), quindi fori allargati di `pcb_hole_extra` 0,2 mm sul diametro. File in `oikos\provini\`.
+- Aggiornati `CLAUDE v2`, `README v2`, nota del progetto, Open Loops, memoria. Commit bd2f920 (v4) pushato.
+
+**Decisioni prese:**
+- Più gioco è preferibile a un PCB non bloccato (Giovanni): `HookGap` separato da `tolerance`.
+- Perno B fuori da macro e provini.
+
+**Prossima sessione:**
+- Giovanni stampa i provini v5 e riferisce quale dente/gioco blocca bene per Relay e Pico W; misurare con il calibro un perno e un foro (i perni potrebbero uscire più grossi: in tal caso correggere `tolerance`).
+- Poi fissare i preset della macro, rigenerare i tipi e il layout in `parts\`, guardare a occhio in GUI (v4 non visto in GUI né stampato).
+- Restano aperti: ingombro linguette sul Relay, stampa incastro coperchio e fascette, "rinforzo originale" = `Boss` (ora superato dal perno A).
+
 ## 2026-12-18 — Contenitore: provini perni
 
 **Fatto:**
