@@ -15,6 +15,7 @@ tags:
 - Causa del Relay che non bloccava: il PCB reale è **1,6 mm**, nei file tipo v2/v3 e nei provini era 1,0 mm (fessura sotto il dente 1,2 mm: il PCB non entrava). Pico W 1,0 mm giusto ma teneva poco (gioco totale 0,2 mm).
 - Nuova macro **`PCB_Board_Type v4 261220`**: il distanziale rotondo è il perno A parametrico (Body del master tolto dalla copia, resta il VarSet), nuovo parametro `HookGap` 0,4 mm, preset Relay 1,6 mm, dente Relay 0,30 / Pico W 0,35 mm, fessura 1,2 / 0,7 mm, niente foro di scarico. File `Type_* v4 261220.FCStd` in `parts\`. Collaudo da riga di comando: tipi validi, layout valido e identico nelle quote. Stime (trave, non FEM): Relay 2,1% e 1,2 N, Pico W 2,9% e 1,5 N.
 - Provino di verifica **`PCB_Provino_Perni v4 261220`** (solo A: denti 0,25/0,30/0,35 x HookGap 0,30/0,40/0,50, PCB con spessore reale), poi **v5**: i finti PCB stampati avevano i fori troppo stretti (resina), quindi fori allargati di `pcb_hole_extra` 0,2 mm sul diametro. File in `oikos\provini\`.
+- **v6**: aggiunte tacche di riconoscimento sulla piastra (bordo davanti: 1/2/3 tacche = colonna 1/2/3, dente 0,25/0,30/0,35; bordo sinistro: 1/2/3 tacche = riga 1/2/3, gioco 0,30/0,40/0,50), `mark_depth` 0,5 mm; macro `PCB_Provino_Perni v6 261220`, file in `provini\\`. Verificate con sonde, non viste in GUI. Il provino da stampare è il v6.
 - Aggiornati `CLAUDE v2`, `README v2`, nota del progetto, Open Loops, memoria. Commit bd2f920 (v4) pushato.
 
 **Decisioni prese:**

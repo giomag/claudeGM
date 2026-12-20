@@ -106,3 +106,6 @@ Giovanni: anche il v2 non si flette (il collare e' rigido, il dente si spezzereb
 
 
 **Provino v5 (20/12/2026):** i finti PCB stampati avevano i fori troppo stretti (resina). Macro `PCB_Provino_Perni v5 261220`: fori del finto PCB allargati di `pcb_hole_extra` = 0,2 mm sul diametro (perni invariati); file `provini\Provino_Perni Relay/PicoW v5 261220`. I v4 restano come storia.
+
+
+**Provino v6 (20/12/2026):** tacche per riconoscere i perni. Bordo davanti (Y negativo): 1, 2 o 3 tacche sotto le colonne 1, 2, 3 (da sinistra); bordo sinistro: 1, 2 o 3 tacche accanto alle righe 1, 2, 3 (da davanti). Tacche 0,8 x 1,4 mm, profonde 0,5 mm (`mark_depth`). Macro `PCB_Provino_Perni v6 261220`, file `provini\Provino_Perni Relay/PicoW v6 261220`. I v5 restano come storia.
