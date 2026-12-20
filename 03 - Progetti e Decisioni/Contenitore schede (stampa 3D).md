@@ -95,3 +95,11 @@ Giovanni: anche il v2 non si flette (il collare e' rigido, il dente si spezzereb
 - Documenti aggiornati il 13/12/2026 come nuovi file: `oikos\CLAUDE v2 261213.md` e `oikos\macro\README v2 261213.md`. `CLAUDE.md` e `README.md` originali (v1) restano come storia. Da rileggere dopo la verifica nella GUI.
 - Stampa di prova dell'incastro a scatto: prima di fidarsi, verificare lo scatto con più valori di gioco, prima della post-polimerizzazione. Calibrare anche `tolerance`.
 - Controllare se nella chat erano stati ritoccati valori nei file tipo (vedi sopra).
+
+## Tipi v4 e provino di verifica (20/12/2026)
+
+- **Esito provini v3:** vince il perno **A** (integrato, con fessura e foro laterale); il perno separato B è abbandonato (Giovanni: complica e crea un punto di apertura che preferisce evitare).
+- **Causa del Relay che non bloccava:** il PCB reale è **1,6 mm**, mentre i file tipo v2/v3 (e i provini) usavano 1,0 mm: la fessura sotto il dente era 1,2 mm e il PCB non entrava. Il Pico W (1,0 mm) tiene poco: gioco totale 0,2 mm e dente piccolo.
+- **Decisione:** gioco più generoso, perché un PCB non bloccato è peggio di qualche decimo di mm di aria. Nuovo parametro `HookGap` (0,4 mm, aria tra PCB e dente), indipendente da `tolerance`.
+- Nuova macro **`PCB_Board_Type v4 261220`**: il distanziale rotondo diventa il perno A parametrico (fessura, foro laterale, rialzo stretto, dente su fascia); preset Relay 1,6 mm, dente Relay 0,30 / Pico W 0,35 mm, fessura 1,2 / 0,7 mm; stime Relay 2,1% e 1,2 N, Pico W 2,9% e 1,5 N (trave, non FEM). File `Type_* v4 261220.FCStd` in `oikos\parts\`.
+- Provino di verifica **`PCB_Provino_Perni v4 261220`** (solo A, PCB con spessore reale; denti 0,25/0,30/0,35 x gioco 0,30/0,40/0,50) in `oikos\provini\`. Da stampare.
