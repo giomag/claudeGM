@@ -8,6 +8,20 @@ tags:
 
 > Log delle sessioni di lavoro con AI. Le entry piu' recenti stanno in cima.
 
+## 2026-12-21 — Contenitore: tipi v5 e layout
+
+**Fatto:**
+- Giovanni ha stampato i provini v6 e scelto **HookGap 0,40 mm** e **dente 0,35 mm**; poi ha provato direttamente col PCB vero: "va bene così". Distanziali rotondi chiusi.
+- Nuova macro **`PCB_Board_Type v5 261221`**: Relay dente 0,30 -> 0,35 mm (Pico W già 0,35), `HookGap` 0,40 per entrambi; file `Type_Relay/PicoW/Power v5 261221.FCStd` in `parts\`. Validi; stime (trave, non FEM) Relay 2,5% e 1,4 N, Pico W 2,9% e 1,5 N.
+- Layout rigenerato con i tipi v5: `parts\Contenitore_Layout v5 261221.FCStd` (Power, Pico W, Relay), valido, base e coperchio senza interferenza, 160,2 x 46,5 mm, perni Relay fino a 8,0 mm dal fondo. Non guardato in GUI.
+- Controllo linguette di scatto sul Relay: distanza minima 7,3 mm in verticale dal PCB (linguette da 14 mm in su, PCB a 6,7 mm), ma stanno sul bordo lungo (PCB a y = ±19,2, linguetta da 19,1).
+- Aggiornati `CLAUDE v2`, `README v2`, nota del progetto, Open Loops, memoria. Commit d5e25fb (v5) pushato.
+
+**Prossima sessione:**
+- Giovanni controlla che sui bordi lunghi del Relay, al centro della scheda (da circa 7,6 mm a sinistra a 2,4 mm a destra del centro), nessun componente superi 7,3 mm sopra il PCB; altrimenti spostare o accorciare le linguette.
+- Guardare il layout v5 in FreeCAD; stampa dell'incastro del coperchio con tre valori di gioco e prova delle fascette vere.
+- Eventuali misure col calibro di perno e foro (tolleranza) se emergono problemi: il PCB vero va bene, quindi nessuna correzione prevista.
+
 ## 2026-12-20 — Contenitore: tipi v4
 
 **Fatto:**

@@ -114,3 +114,8 @@ Giovanni: anche il v2 non si flette (il collare e' rigido, il dente si spezzereb
 ## Tipi v5: scelta dal provino (21/12/2026)
 
 Dal provino stampato Giovanni sceglie **HookGap 0,40 mm** (riga intermedia) e **dente 0,35 mm** (il più grande). Macro `PCB_Board_Type v5 261221` (v4 intatta): Relay `HookOverhang` 0,30 -> 0,35, Pico W già 0,35, `HookGap` 0,40 per entrambi; fessura 1,2 / 0,7 mm. Stime a trave (non FEM): Relay 2,5% e 1,4 N per metà, Pico W 2,9% e 1,5 N. File `parts\Type_Relay/PicoW/Power v5 261221.FCStd` (Power invariato); validi, layout valido. Da fare: rigenerare il layout in `parts\` con i tipi v5 e guardarlo a occhio.
+
+**Conferma con PCB vero (21/12/2026):** Giovanni ha provato direttamente con il PCB reale e il perno A con HookGap 0,40 e dente 0,35 mm "va bene così". Distanziali rotondi chiusi; i tipi `v5 261221` sono quelli di riferimento.
+
+
+**Layout con tipi v5 (21/12/2026):** `parts\Contenitore_Layout v5 261221.FCStd` (ordine Power, Pico W, Relay; macro layout v2, parametri di default, pareti 28 mm). Valido: base e coperchio un solido ciascuno, senza interferenza tra loro, 160,2 x 46,5 mm. Perni del Relay fino a 8,0 mm dal fondo. Linguette di scatto a x = ±35..45 mm, y = ±19,1..21,1 mm, da z = 14 mm in su: distanza minima dal PCB del Relay 7,3 mm in verticale (PCB a 6,7 mm), ma stanno sul bordo lungo del Relay (il PCB arriva a y = ±19,2 mm, la linguetta a 19,1): da controllare che sui bordi lunghi del Relay, al centro della scheda, nessun componente superi 7,3 mm sopra il PCB. Non guardato in GUI.
