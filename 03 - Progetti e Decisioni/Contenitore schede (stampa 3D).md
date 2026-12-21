@@ -109,3 +109,8 @@ Giovanni: anche il v2 non si flette (il collare e' rigido, il dente si spezzereb
 
 
 **Provino v6 (20/12/2026):** tacche per riconoscere i perni. Bordo davanti (Y negativo): 1, 2 o 3 tacche sotto le colonne 1, 2, 3 (da sinistra); bordo sinistro: 1, 2 o 3 tacche accanto alle righe 1, 2, 3 (da davanti). Tacche 0,8 x 1,4 mm, profonde 0,5 mm (`mark_depth`). Macro `PCB_Provino_Perni v6 261220`, file `provini\Provino_Perni Relay/PicoW v6 261220`. I v5 restano come storia.
+
+
+## Tipi v5: scelta dal provino (21/12/2026)
+
+Dal provino stampato Giovanni sceglie **HookGap 0,40 mm** (riga intermedia) e **dente 0,35 mm** (il più grande). Macro `PCB_Board_Type v5 261221` (v4 intatta): Relay `HookOverhang` 0,30 -> 0,35, Pico W già 0,35, `HookGap` 0,40 per entrambi; fessura 1,2 / 0,7 mm. Stime a trave (non FEM): Relay 2,5% e 1,4 N per metà, Pico W 2,9% e 1,5 N. File `parts\Type_Relay/PicoW/Power v5 261221.FCStd` (Power invariato); validi, layout valido. Da fare: rigenerare il layout in `parts\` con i tipi v5 e guardarlo a occhio.
